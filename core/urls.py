@@ -1,5 +1,11 @@
 from django.urls import path
-from .views import *
+from .views import (
+    TaskListView,
+    TaskCreateView,
+    TaskUpdateView,
+    TaskDeleteView,
+)
+
 urlpatterns = [
     path("tasks/", TaskListView.as_view(), name="task_list"),
     path("tasks/add/", TaskCreateView.as_view(), name="add_task"),
