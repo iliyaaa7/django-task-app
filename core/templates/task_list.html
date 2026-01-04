@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fa">
+  <head>
+    <meta charset="UTF-8" />
+    <title>لیست تسک‌ها</title>
+  </head>
+  <body>
+    <h2>لیست تسک‌ها</h2>
+
+    <a href="{% url 'add_task' %}">➕ افزودن Task جدید</a>
+
+    <hr />
+
+    <!-- ===== Search ===== -->
+    <form method="GET">
+      <input
+        type="text"
+        name="q"
+        placeholder="جستجو..."
+        value="{{ q|default:'' }}"
+      />
+
+      {% if status %}
+      <input type="hidden" name="status" value="{{ status }}" />
+      {% endif %} {% if sort %}
+      <input type="hidden" name="sort" value="{{ sort }}" />
+      {% endif %}
+
+      <button type="submit">🔍</button>
+    </form>
+
+    <hr />
+
+    <!-- ===== Filter ===== -->
+    <div>
+      <strong>فیلتر:</strong>
+      <a
+        href="?status=done{% if q %}&q={{ q }}{% endif %}{% if sort %}&sort={{ sort }}{% endif %}"
+      >
+        انجام‌شده
+      </a>
+      |
+      <a
+        href="?status=undone{% if q %}&q={{ q }}{% endif %}{% if sort %}&sort={{ sort }}{% endif %}"
+      >
+        انجام‌نشده
+      </a>
+      |
+      <a href="/tasks/">همه</a>
+    </div>
+
+    <!-- ===== Sort ===== -->
+    <div style="margin-top: 10px">
+      <strong>مرتب‌سازی:</strong>
+      <a
+        href="?sort=newest{% if q %}&q={{ q }}{% endif %}{% if status %}&status={{ status }}{% endif %}"
+      >
+        جدیدترین
+      </a>
+      |
+      <a
+        href="?sort=oldest{% if q %}&q={{ q }}{% endif %}{% if status %}&status={{ status }}{% endif %}"
+      >
+        قدیمی‌ترین
+      </a>
+    </div>
+
+    <hr />
+
+    <!-- ===== Task List ===== -->
+    <ul>
+      {% for t in page_obj %}
+      <li>
+        {{ t.title }} — {% if t.is_done %} ✅ انجام شد {% else %} ⏳ انجام نشده
+        {% endif %}
+
+        <a href="{% url 'edit_task' t.id %}">✏️ ویرایش</a>
+
+        <form
+          action="{% url 'delete_task' t.id %}"
+          method="POST"
+          style="display: inline"
+        >
+          {% csrf_token %}
+          <button type="submit">🗑 حذف</button>
+        </form>
+      </li>
+      {% empty %}
+      <p>هیچ تسکی پیدا نشد.</p>
+      {% endfor %}
+    </ul>
+
+    <!-- ===== Pagination ===== -->
+    <div style="margin-top: 20px">
+      {% if page_obj.has_previous %}
+      <a
+        href="?{% if q %}q={{ q }}&{% endif %}
+                  {% if status %}status={{ status }}&{% endif %}
+                  {% if sort %}sort={{ sort }}&{% endif %}
+                  page={{ page_obj.previous_page_number }}"
+      >
+        ⬅ قبلی
+      </a>
+      {% endif %}
+
+      <span>
+        صفحه {{ page_obj.number }} از {{ page_obj.paginator.num_pages }}
+      </span>
+
+      {% if page_obj.has_next %}
+      <a
+        href="?{% if q %}q={{ q }}&{% endif %}
+                  {% if status %}status={{ status }}&{% endif %}
+                  {% if sort %}sort={{ sort }}&{% endif %}
+                  page={{ page_obj.next_page_number }}"
+      >
+        بعدی ➡
+      </a>
+      {% endif %}
+    </div>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa">
+  <head>
+    <head>
+      <link rel="stylesheet" href="{% static 'core/style.css' %}" />
+    </head>
+
+    <meta charset="UTF-8" />
+    <title>{% block title %}عنوان پیش‌فرض{% endblock %}</title>
+  </head>
+  <body>
+    <header>
+      <h2>سایت من</h2>
+      <hr />
+    </header>
+
+    {% block content %}
+    <!-- محتوای صفحه اینجا میاد -->
+    {% endblock %}
+
+    <footer>
+      <hr />
+      <p>© 2025</p>
+    </footer>
+  </body>
+</html>
